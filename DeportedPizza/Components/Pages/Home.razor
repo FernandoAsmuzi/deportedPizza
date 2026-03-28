@@ -1,0 +1,74 @@
+﻿@page "/"
+
+<div Style="text-align: center;">
+    <h1 style="font-family: 'Damion', cursive; font-size: 3rem; font-weight: bold; color: black;">Bienvenido a Deported Pizza</h1>
+    <p style="font-family: 'Damion', cursive; font-size: 1.5rem; font-weight: bold; color: black;"> En el menú de opciones lateral podrás gestionar.</p>
+</div>
+
+
+
+<style>
+    .rz-carousel-prev, .rz-carousel-next {
+        color: black !important;
+        background-color: rgba(255, 255, 255, 0.6) !important;
+        border-radius: 50%;
+        width: 40px !important;
+        height: 40px !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .rz-carousel-indicators li {
+        border-color: black !important;
+    }
+    .rz-carousel-indicators .rz-state-active {
+        background-color: black !important;
+    }
+</style>
+
+<RadzenStack style="margin-top: auto;">
+    <RadzenCard Class="rz-my-12 rz-mx-auto" Style="max-width: 750px; padding: 10px;">
+        <div style="text-align: center;">
+            <h1 style="font-family: 'Damion', cursive; font-size: 3rem; font-weight: bold; color: black;">Nuestros productos</h1>
+        </div>
+        <RadzenCarousel @ref=carousel @bind-SelectedIndex="@selectedIndex" Auto="false" AllowPaging="false"
+                        Style="height: 480px; width: 100%;" PagerPosition="@pagerPosition" PagerOverlay="@pagerOverlay">
+            <Items>
+                @for (int i = 0; i < galleryImages.Count; i += 2)
+                {
+                    var img1 = galleryImages[i];
+                    var img2 = (i + 1 < galleryImages.Count) ? galleryImages[i + 1] : null;
+
+                    <RadzenCarouselItem>
+                        <div class="d-flex justify-content-center align-items-center" style="height: 100%; width: 100%; gap: 15px;">
+                            <RadzenImage Path="@($"/assets/img/galeria/{img1}")" Style="max-height: 460px; width: auto; max-width: 48%; object-fit: contain; margin-right: 10px; margin-left: 10px;" />
+                            @if (img2 != null)
+                            {
+                                <RadzenImage Path="@($"/assets/img/galeria/{img2}")" Style="max-height: 460px; width: auto; max-width: 48%; object-fit: contain; margin-left: 10px;" />
+                            }
+                        </div>
+                    </RadzenCarouselItem>
+                }
+            </Items>
+        </RadzenCarousel>
+    </RadzenCard>
+</RadzenStack>
+
+@code {
+    RadzenCarousel carousel;
+    bool allowPaging = true;
+    bool pagerOverlay = true;
+    PagerPosition pagerPosition = PagerPosition.Bottom;
+
+    int selectedIndex;
+    List<string> galleryImages = new List<string>();
+
+    protected override void OnInitialized()
+    {
+        // Generar lista de imagenes del 001.jpg al 022.jpg
+        for (int i = 1; i <= 22; i++)
+        {
+            galleryImages.Add($"{i:D3}.jpg");
+        }
+    }
+}

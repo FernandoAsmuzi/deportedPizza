@@ -1,0 +1,72 @@
+﻿@inherits LayoutComponentBase
+@inject NavigationManager NavigationManager
+@inject AuthenticationStateProvider AuthStateProvider
+
+<RadzenComponents />
+
+<RadzenLayout Style="grid-template-areas: 'rz-sidebar rz-body'; grid-template-columns: auto 1fr; grid-template-rows: 1fr; height: 100vh;">
+    <RadzenSidebar @bind-Expanded="@sidebarExpanded" Style="grid-area: rz-sidebar; z-index: 2;">
+        <div class="w-100 p-3" Style="display: flex; align-items: center; margin-left: 5%;">
+            <RadzenLabel Text="Deported Pizza" Style="font-size: 20px; color: white; white-space: nowrap;" />
+            <RadzenSidebarToggle Click="@(() => sidebarExpanded = !sidebarExpanded)" Style="background: transparent;color: white; margin-left: 27%;" />
+        </div>
+        
+        <RadzenPanelMenu>
+        
+            <RadzenPanelMenuItem Text="Inicio" Icon="home" Path="/" />
+
+            <AuthorizeView Roles="Admin">
+                <Authorized>
+                    <RadzenPanelMenuItem Text="Ventas" Icon="attach_money">
+                        <RadzenPanelMenuItem Text="Nueva Venta" Icon="add_circle" Path="/ventas/nueva" />
+                        <RadzenPanelMenuItem Text="Listado de ventas" Icon="list" Path="/ventas" />
+                    </RadzenPanelMenuItem>
+                </Authorized>
+            </AuthorizeView>
+
+            <RadzenPanelMenuItem Text="Pizzas" Icon="local_pizza">
+                <AuthorizeView Roles="Admin">
+                    <Authorized>
+                        <RadzenPanelMenuItem Text="Nueva Pizza" Icon="add_circle" Path="/pizzas/nueva" />
+                    </Authorized>
+                </AuthorizeView>
+                <RadzenPanelMenuItem Text="Listado de pizzas" Icon="list" Path="/pizzas" />
+            </RadzenPanelMenuItem>
+
+            <AuthorizeView Roles="Admin">
+                <Authorized>
+                    <RadzenPanelMenuItem Text="Delivery" Icon="moped">
+                        <RadzenPanelMenuItem Text="Editar precio delivery" Icon="edit" Path="/delivery/editar" />
+                    </RadzenPanelMenuItem>
+                </Authorized>
+            </AuthorizeView>
+            
+            <RadzenPanelMenuItem Text="Cerrar Sesión" Icon="exit_to_app" Path="/account/logout" Visible="@isAuthenticated" />
+
+        </RadzenPanelMenu>
+    </RadzenSidebar>
+
+    <RadzenBody Style="grid-area: rz-body; position: relative;">
+        <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url('/assets/img/logo/logo.png'); background-repeat: no-repeat; background-position: center; background-size: 40%; opacity: 0.4; pointer-events: none; z-index: 0;"></div>
+        <div class="p-2" style="position: relative; z-index: 1;">
+            @if (!sidebarExpanded)
+            {
+                <RadzenButton Icon="menu" Click="@(() => sidebarExpanded = true)" ButtonStyle="ButtonStyle.Light" Style="margin-bottom: 10px;" />
+            }
+            <div class="p-4">
+                @Body
+            </div>
+        </div>
+    </RadzenBody>
+</RadzenLayout>
+
+@code {
+    bool sidebarExpanded = true;
+    bool isAuthenticated = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        isAuthenticated = authState.User.Identity?.IsAuthenticated ?? false;
+    }
+}

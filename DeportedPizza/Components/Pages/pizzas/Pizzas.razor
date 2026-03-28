@@ -1,0 +1,149 @@
+﻿@page "/pizzas/nueva"
+@page "/pizzas/editar/{Id:int}"
+@attribute [Authorize(Roles = "Admin")]
+
+@using DeportedPizza.Repositorios.Interfaces
+@using DeportedPizza.Models
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.AspNetCore.Components.Forms
+@using Radzen
+@using Radzen.Blazor
+@inject IRepositorio PizzaRepo
+@inject IWebHostEnvironment Environment
+@inject NavigationManager navManager
+
+<h2>@(Id == 0 ? "Nueva Pizza" : "Editar Pizza")</h2>
+
+<RadzenTemplateForm TItem="Pizza" Data="@pizza" Submit="@GuardarPizza">
+    <RadzenTextBox @bind-Value="pizza.Nombre" Name="Nombre" Placeholder="Nombre" Style="width: 100%; display: block; margin-bottom: 10px;" />
+    <RadzenTextArea @bind-Value="pizza.Descripcion" Name="Descripcion" Placeholder="Descripción" Style="width: 100%; display: block; margin-bottom: 10px;" />
+    <RadzenLabel Text="Precio Entera" Style="display: block; margin-bottom: 5px;" />
+    <RadzenNumeric @bind-Value="pizza.Precio_entera" Name="Precio_entera" Placeholder="Precio Entera" Style="width: 100%; display: block; margin-bottom: 10px;" />
+    <RadzenLabel Text="Precio Media" Style="display: block; margin-bottom: 5px;" />
+    <RadzenNumeric @bind-Value="pizza.Precio_media" Name="Precio_media" Placeholder="Precio Media" Style="width: 100%; display: block; margin-bottom: 10px;" />
+    
+    <div style="margin-bottom: 10px;">
+        <RadzenLabel Text="Foto" Component="FotoUpload" Style="display: block; margin-bottom: 5px;" />
+        <InputFile OnChange="@HandleFileSelected" accept="image/*" class="form-control" />
+        @if (!string.IsNullOrEmpty(previewImage))
+        {
+             <div style="margin-top: 10px;">
+                <RadzenImage Path="@previewImage" Style="width: 100px; height: 100px; object-fit: cover; border-radius: 4px;" />
+            </div>
+        }
+        else if (!string.IsNullOrEmpty(pizza.Foto))
+        {
+            <div style="margin-top: 10px;">
+                <RadzenImage Path="@pizza.Foto" Style="width: 100px; height: 100px; object-fit: cover; border-radius: 4px;" />
+            </div>
+        }
+    </div>
+
+    <RadzenButton ButtonType="ButtonType.Submit" Text="Guardar" Icon="save" ButtonStyle="ButtonStyle.Primary" />
+</RadzenTemplateForm>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Pizza pizza = new();
+
+    private IBrowserFile? uploadedFile;
+    private string? previewImage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Id != 0)
+        {
+            var existingPizza = await PizzaRepo.GetByIdAsync(Id);
+            if (existingPizza != null)
+            {
+                pizza = existingPizza;
+            }
+            else
+            {
+                navManager.NavigateTo("/404");
+            }
+        }
+    }
+
+    private async Task HandleFileSelected(InputFileChangeEventArgs e)
+    {
+        try
+        {
+            var file = e.File;
+            if (file != null)
+            {
+                // Store original file for saving later
+                uploadedFile = file;
+
+                // Create a resize preview to avoid sending large data which causes circuit disconnects
+                var resizedFile = await file.RequestImageFileAsync("image/jpeg", 300, 300);
+                var buffer = new byte[resizedFile.Size];
+                await resizedFile.OpenReadStream().ReadAsync(buffer);
+                var base64 = Convert.ToBase64String(buffer);
+                previewImage = $"data:image/jpeg;base64,{base64}";
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error creating preview: {ex.Message}");
+        }
+    }
+
+    private async Task GuardarPizza(Pizza model)
+    {
+        try 
+        {
+            // Save the file if a new one was uploaded
+            if (uploadedFile != null && !string.IsNullOrEmpty(model.Nombre))
+            {
+                var webRoot = Environment.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+                var folderPath = Path.Combine(webRoot, "assets", "img", "pizzas");
+                
+                if (!Directory.Exists(folderPath))
+                {
+                    Directory.CreateDirectory(folderPath);
+                }
+
+                var extension = Path.GetExtension(uploadedFile.Name);
+                var fileName = $"{SanitizeFileName(model.Nombre)}{extension}";
+                var filePath = Path.Combine(folderPath, fileName);
+
+                // Delete existing if replacing or overwriting
+                if (File.Exists(filePath))
+                {
+                   File.Delete(filePath);
+                }
+
+                await using var fileStream = new FileStream(filePath, FileMode.Create);
+                await uploadedFile.OpenReadStream(maxAllowedSize: 1024 * 1024 * 10).CopyToAsync(fileStream); // 10MB limit for final save
+
+                model.Foto = $"assets/img/pizzas/{fileName}";
+            }
+        }
+        catch (Exception ex)
+        {
+             Console.WriteLine($"Error saving file: {ex.Message}");
+             // Ideally show a notification to the user
+        }
+
+        if (model.Id == 0)
+        {
+            model.Activo = true;
+            await PizzaRepo.AddAsync(model);
+        }
+        else
+        {
+            await PizzaRepo.UpdateAsync(model);
+        }
+        
+        navManager.NavigateTo("/pizzas", forceLoad: true);
+    }
+
+    private string SanitizeFileName(string name)
+    {
+        var invalidChars = Path.GetInvalidFileNameChars();
+        return string.Join("_", name.Split(invalidChars, StringSplitOptions.RemoveEmptyEntries)).Trim();
+    }
+}

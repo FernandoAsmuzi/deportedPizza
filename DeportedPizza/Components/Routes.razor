@@ -1,0 +1,25 @@
+﻿@inject NavigationManager NavigationManager
+
+<Router AppAssembly="typeof(Program).Assembly">
+    <Found Context="routeData">
+        <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)">
+            <NotAuthorized>
+                <RedirectToLogin />
+            </NotAuthorized>
+        </AuthorizeRouteView>
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <PageTitle>No encontrado</PageTitle>
+        <LayoutView Layout="typeof(Layout.MainLayout)">
+            <div class="d-flex flex-column align-items-center justify-content-center" style="height: 60vh; text-align: center;">
+                <RadzenIcon Icon="error_outline" Style="font-size: 5rem; color: #ff5722; margin-bottom: 1rem;" />
+                <RadzenText TextStyle="TextStyle.H3" TagName="TagName.H1" class="rz-mb-4" Style="font-weight: 700;">404 - Página no encontrada</RadzenText>
+                <RadzenText TextStyle="TextStyle.Body1" class="rz-mb-6" Style="max-width: 500px; color: #666;">
+                    Lo sentimos, la página que intentas buscar no existe o ha sido movida. Verifica que la dirección web sea la correcta.
+                </RadzenText>
+                <RadzenButton Text="Volver al Inicio" Icon="home" Click="@(() => NavigationManager.NavigateTo("/"))" ButtonStyle="ButtonStyle.Primary" class="px-4 py-2" Style="background-color: #ff5722;" />
+            </div>
+        </LayoutView>
+    </NotFound>
+</Router>

@@ -1,0 +1,56 @@
+@page "/ventas"
+@attribute [Authorize(Roles = "Admin")]
+
+@using DeportedPizza.Repositorios.Interfaces
+@using DeportedPizza.Models
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.AspNetCore.Components.Forms
+@using Radzen
+@using Radzen.Blazor
+@using System.Text.Json
+@inject IVentaRepositorio VentaRepo
+@inject NavigationManager navManager
+
+<h2>Listado de ventas</h2>
+
+
+    <RadzenDataGrid Data="@ventas" TItem="Venta" AllowFiltering="false" AllowPaging="true" PageSize="10" AllowSorting="true">
+        <Columns>
+            <RadzenDataGridColumn TItem="Venta" Property="Id" Title="ID" Width="50px" />
+            <RadzenDataGridColumn TItem="Venta" Property="Fecha_Inicio" Title="Fecha de inicio" />
+            <RadzenDataGridColumn TItem="Venta" Property="Fecha_Fin" Title="Fecha de cierre" />
+            <RadzenDataGridColumn TItem="Venta" Property="Total" Title="Total" FormatString="{0:C}" />
+            <RadzenDataGridColumn TItem="Venta" Title="Acciones" TextAlign="TextAlign.Center" Width="100px">
+                <Template Context="data">
+                    <RadzenButton Icon="visibility" ButtonStyle="ButtonStyle.Success" Size="ButtonSize.Small" Click="@(() => VerVenta(data))" />
+                </Template>
+            </RadzenDataGridColumn>
+        </Columns>
+    </RadzenDataGrid>
+
+
+@code {
+    IEnumerable<Venta> ventas = new List<Venta>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        ventas = (await VentaRepo.GetAllAsync()).Where(v => v.Estado == false);
+    }
+
+    void VerVenta(Venta venta)
+    {
+        if (venta == null)
+        {
+            Console.WriteLine("Error: La venta seleccionada es nula.");
+            return;
+        }
+
+        if (navManager == null)
+        {
+            Console.WriteLine("Error: NavigationManager no se ha inyectado correctamente.");
+            return;
+        }
+
+        navManager.NavigateTo($"/ventas/detalle/{venta.Id}");
+    }
+}

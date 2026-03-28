@@ -1,0 +1,151 @@
+@page "/pizzas"
+@using DeportedPizza.Models
+@using DeportedPizza.Repositorios.Interfaces
+@using Microsoft.JSInterop
+@using Radzen
+@using Radzen.Blazor
+@inject IRepositorio PizzaRepo
+@inject NavigationManager NavManager
+@inject IJSRuntime JSRuntime
+
+@if (pizzasStock != null)
+{
+    <h2>Pizzas en stock</h2>
+    <RadzenRow>
+        
+        @foreach (var pizza in pizzasStock)
+        {
+                <RadzenColumn Size="12" SizeMD="6" SizeLG="3">
+                    <RadzenCard Class="rz-h-100">
+                        <RadzenStack AlignItems="AlignItems.Center" Gap="1rem">
+                            @if(pizza.Foto != null)
+                            {
+                                <RadzenImage Src="@pizza.Foto" Style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <RadzenImage Src="/assets/img/logo/logo.png" Style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;" />
+                            }
+                            <RadzenStack Gap="0" AlignItems="AlignItems.Center">
+                                <RadzenText TextStyle="TextStyle.H5" TagName="TagName.H3" TextAlign="TextAlign.Center" Class="rz-mb-0">@pizza.Nombre</RadzenText>
+                                <RadzenText TextStyle="TextStyle.Body2" TextAlign="TextAlign.Center" Class="rz-text-secondary">@pizza.Descripcion</RadzenText>
+                            </RadzenStack>
+                            <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
+                                <RadzenBadge BadgeStyle="BadgeStyle.Success" Text="@pizza.Precio_entera.ToString("C")" />
+                                <RadzenBadge BadgeStyle="BadgeStyle.Info" Text="@pizza.Precio_media.ToString("C")" />
+                            </RadzenStack>
+                            <AuthorizeView Roles="Admin">
+                                <Authorized>
+                                    <RadzenStack Orientation="Orientation.Horizontal" Gap="1rem" Class="rz-mt-auto">
+                                        <RadzenButton Icon="edit" ButtonStyle="ButtonStyle.Light" Variant="Variant.Flat" Click="@(() => Editar(pizza.Id))" />
+                                        <RadzenButton Icon="delete" ButtonStyle="ButtonStyle.Danger" Variant="Variant.Flat" Click="@(() => Eliminar(pizza.Id))" />
+                                    </RadzenStack>
+                                </Authorized>
+                            </AuthorizeView>
+                        </RadzenStack>
+                    </RadzenCard>
+                </RadzenColumn>
+        }
+    </RadzenRow>
+    <AuthorizeView Roles="Admin">
+        <Authorized>
+            <h2>Pizzas sin stock</h2>
+            <RadzenRow>
+                @foreach (var pizza in pizzaSinStock)
+                {
+                        <RadzenColumn Size="12" SizeMD="6" SizeLG="3">
+                            <RadzenCard Class="rz-h-100">
+                                <RadzenStack AlignItems="AlignItems.Center" Gap="1rem">
+                                    @if(pizza.Foto != null)
+                                    {
+                                        <RadzenImage Src="@pizza.Foto" Style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;" />
+                                    }
+                                    else
+                                    {
+                                        <RadzenImage Src="/assets/img/logo/logo.png" Style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;" />
+                                    }
+                                    <RadzenStack Gap="0" AlignItems="AlignItems.Center">
+                                        <RadzenText TextStyle="TextStyle.H5" TagName="TagName.H3" TextAlign="TextAlign.Center" Class="rz-mb-0">@pizza.Nombre</RadzenText>
+                                        <RadzenText TextStyle="TextStyle.Body2" TextAlign="TextAlign.Center" Class="rz-text-secondary">@pizza.Descripcion</RadzenText>
+                                    </RadzenStack>
+                                    <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
+                                        <RadzenBadge BadgeStyle="BadgeStyle.Success" Text="@pizza.Precio_entera.ToString("C")" />
+                                        <RadzenBadge BadgeStyle="BadgeStyle.Info" Text="@pizza.Precio_media.ToString("C")" />
+                                    </RadzenStack>
+                                    <RadzenStack Orientation="Orientation.Horizontal" Gap="1rem" Class="rz-mt-auto">
+                                        <RadzenButton Icon="edit" ButtonStyle="ButtonStyle.Light" Variant="Variant.Flat" Click="@(() => Editar(pizza.Id))" />
+                                        <RadzenButton Icon="add_circle" ButtonStyle="ButtonStyle.Success" Variant="Variant.Flat" Click="@(() => Activar(pizza.Id))" />
+                                    </RadzenStack>
+                                </RadzenStack>
+                            </RadzenCard>
+                        </RadzenColumn>
+                }
+            </RadzenRow>
+        </Authorized>
+    </AuthorizeView>
+}
+    
+
+
+
+@code {
+    IEnumerable<Pizza> pizzasStock;
+    IEnumerable<Pizza> pizzaSinStock;
+
+    protected override async Task OnInitializedAsync()
+    {
+        pizzasStock = (await PizzaRepo.GetAllAsync()).Where(p => p.Activo);
+        pizzaSinStock = (await PizzaRepo.GetAllAsync()).Where(p => !p.Activo);
+    }
+
+    void Editar(int id)
+    {
+        NavManager.NavigateTo($"/pizzas/editar/{id}");
+    }
+
+    async Task Eliminar(int id)
+    {
+        var result = await JSRuntime.InvokeAsync<System.Text.Json.JsonElement>("Swal.fire", new
+        {
+            title = "¿Estás seguro?",
+            text = "Esta acción desactivará la pizza.",
+            icon = "warning",
+            showCancelButton = true,
+            confirmButtonColor = "#3085d6",
+            cancelButtonColor = "#d33",
+            confirmButtonText = "Aceptar",
+            cancelButtonText = "Cancelar"
+        });
+
+        if (result.TryGetProperty("isConfirmed", out var isConfirmed) && isConfirmed.GetBoolean())
+        {
+            await PizzaRepo.DeleteLogicoAsync(id);
+            pizzasStock = (await PizzaRepo.GetAllAsync()).Where(p => p.Activo);
+            pizzaSinStock = (await PizzaRepo.GetAllAsync()).Where(p => !p.Activo);
+            await JSRuntime.InvokeVoidAsync("Swal.fire", "Eliminado", "La pizza ha sido desactivada.", "success");
+        }
+    }
+
+    async Task Activar(int id)
+    {
+        var result = await JSRuntime.InvokeAsync<System.Text.Json.JsonElement>("Swal.fire", new
+        {
+            title = "¿Estás seguro?",
+            text = "Esta acción activará la pizza.",
+            icon = "warning",
+            showCancelButton = true,
+            confirmButtonColor = "#3085d6",
+            cancelButtonColor = "#d33",
+            confirmButtonText = "Aceptar",
+            cancelButtonText = "Cancelar"
+        });
+
+        if (result.TryGetProperty("isConfirmed", out var isConfirmed) && isConfirmed.GetBoolean())
+        {
+            await PizzaRepo.ActivarAsync(id);
+            pizzasStock = (await PizzaRepo.GetAllAsync()).Where(p => p.Activo);
+            pizzaSinStock = (await PizzaRepo.GetAllAsync()).Where(p => !p.Activo);
+            await JSRuntime.InvokeVoidAsync("Swal.fire", "Activado", "La pizza ha sido activada.", "success");
+        }
+    }
+}

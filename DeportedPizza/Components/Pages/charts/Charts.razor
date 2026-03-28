@@ -1,0 +1,22 @@
+@page "/charts"
+@attribute [Authorize(Roles = "Admin")]
+
+@using DeportedPizza.Repositorios.Interfaces
+@using DeportedPizza.Models
+@inject IPedidoRepositorio PedidoRepo
+
+<RadzenStack Gap="1rem" class="rz-p-4">
+    <RadzenText TextStyle="TextStyle.H5" TagName="TagName.H2">Charts</RadzenText>
+    <RadzenText TextStyle="TextStyle.Body1">This is a simple page with some charts.</RadzenText>
+</RadzenStack>
+
+
+
+@code {
+    private List<Pedido> pedidos;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // pedidos = await PedidoRepo.GetAllAsync();
+    }
+}

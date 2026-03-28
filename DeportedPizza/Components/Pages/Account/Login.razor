@@ -1,0 +1,91 @@
+@page "/login"
+@layout DeportedPizza.Components.Layout.EmptyLayout
+@attribute [AllowAnonymous]
+
+<PageTitle>Iniciar Sesión</PageTitle>
+
+<div class="login-container">
+    <div class="login-background"></div>
+    <div class="login-card-wrapper">
+        <img src="/assets/img/logo/logo.png" alt="Deported Pizza Logo" style="width: 150px; height: auto; margin-bottom: 1.5rem;" />
+        
+        <RadzenCard class="rz-shadow-10 rz-border-radius-4 d-flex flex-column align-items-center" Style="width: 100%; max-width: 450px; padding: 2rem; background-color: rgba(255, 255, 255, 0.95); z-index: 10;">
+            <RadzenText TextStyle="TextStyle.Subtitle1" TagName="TagName.H3" class="rz-mb-4 text-center w-100">Iniciar Sesión</RadzenText>
+
+
+            @if (!string.IsNullOrEmpty(errorParam))
+            {
+                <RadzenAlert AlertStyle="AlertStyle.Danger" ShowIcon="true" Variant="Variant.Flat" Shade="Shade.Lighter" class="rz-w-100 rz-mb-4">
+                    @errorParam
+                </RadzenAlert>
+            }
+
+            <form method="post" action="/account/login" class="w-100">
+                <AntiforgeryToken />
+                
+                <div class="rz-mb-4">
+                    <RadzenLabel Text="Email" Component="Email" class="rz-mb-1" Style="font-weight: 500;" />
+                    <input type="email" id="Email" name="Email" class="rz-textbox rz-w-100" style="padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;" required />
+                </div>
+                
+                <div class="rz-mb-4">
+                    <RadzenLabel Text="Contraseña" Component="Password" class="rz-mb-1" Style="font-weight: 500;" />
+                    <input type="password" id="Password" name="Password" class="rz-textbox rz-w-100" style="padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;" required />
+                </div>
+                
+                <div class="rz-mb-4 d-flex align-items-center">
+                    <input type="checkbox" name="RememberMe" value="true" id="rememberMe" style="margin-right: 0.5rem;" />
+                    <label for="rememberMe" style="margin-bottom: 0;">Recordarme</label>
+                </div>
+                
+                <button type="submit" class="rz-button rz-button-md rz-variant-filled rz-primary rz-shade-default rz-w-100" style="background-color: #ff5722; border: none; font-size: 1.1rem; padding: 0.5rem;">
+                    <span class="rz-button-text">Ingresar</span>
+                </button>
+            </form>
+            
+            <div class="rz-mt-4 text-center w-100">
+                <a href="/registro" style="color: #ff5722; text-decoration: none; font-weight: 500; display: block; text-align: center;">¿No tienes cuenta? Crea tu administrador aquí</a>
+            </div>
+        </RadzenCard>
+    </div>
+</div>
+
+<style>
+    .login-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .login-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #f4f6f8; /* Un color de fondo muy suave por si se quiere cambiar luego */
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ff5722' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .login-card-wrapper {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+</style>
+
+@code {
+    [SupplyParameterFromQuery(Name = "error")]
+    public string? errorParam { get; set; }
+}

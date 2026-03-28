@@ -1,0 +1,621 @@
+@page "/ventas/nueva"
+@attribute [Authorize(Roles = "Admin")]
+
+@using DeportedPizza.Repositorios.Interfaces
+@using DeportedPizza.Models
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.AspNetCore.Components.Forms
+@using Radzen
+@using Radzen.Blazor
+@using System.Text.Json
+@inject IRepositorio PizzaRepo
+@inject IWebHostEnvironment Environment
+@inject NavigationManager navManager
+@inject IVentaRepositorio VentaRepo
+@inject IPedidoRepositorio PedidoRepo
+@inject IDetallePedidoRepositorio DetallePedidoRepo
+@inject IDeliveryRepositorio DeliveryRepo
+@inject IMetodoPagoRepositorio MetodoPagoRepo
+@inject IJSRuntime JS
+
+<h2>Gestión de Venta Diaria</h2>
+
+@if (venta.Estado)
+{
+    <RadzenCard>
+        <h1 Style="color: green;">Venta Abierta</h1>
+        <h3>Fecha y hora de inicio: @venta.Fecha_Inicio</h3>
+    </RadzenCard>
+
+    <RadzenCard Style="margin-top: 20px;">    
+        
+            <h3>Detalles del pedido</h3>
+            
+            <div Style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <RadzenFormField Text="Dirección" Style="width: 100%;">
+                    <RadzenTextBox @bind-Value="pedido.Direccion" Name="Direccion" Style="width: 100%;" />
+                </RadzenFormField>
+                <RadzenFormField Text="Cliente" Style="width: 100%;">
+                    <RadzenTextBox @bind-Value="pedido.Cliente" Name="Cliente" Style="width: 100%;" />
+                </RadzenFormField>
+                <RadzenFormField Text="Método de pago" Style="width: 100%;">
+                    <RadzenDropDown Data="@metodosPagos" @bind-Value="pedido.MetodoPagoId" TextProperty="Metodo" ValueProperty="Id" Style="width: 100%;" />
+                </RadzenFormField>
+            </div>
+            <div>
+            <RadzenFormField Text="Observaciones" Style="width: 100%;">
+                <RadzenTextArea @bind-Value="pedido.Observaciones" Name="Observaciones" Placeholder="Observaciones" Style="width: 100%; display: block; margin-bottom: 10px;" />
+            </RadzenFormField>
+            </div>
+            
+            <h3>Artículos incluidos</h3>
+            <RadzenDataGrid @ref="gridDetalles" Data="@detallePedidos" TItem="DetallePedido" AllowFiltering="false" AllowPaging="true" PageSize="10" AllowSorting="true">
+                <Columns>
+                    <RadzenDataGridColumn TItem="DetallePedido" Title="#" Width="50px">
+                        <Template Context="data">
+                            @(detallePedidos.IndexOf(data) + 1)
+                        </Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="DetallePedido" Property="Pizza.Nombre" Title="Nombre" Width="24%" />
+                    <RadzenDataGridColumn TItem="DetallePedido" Property="Cantidad" Title="Cantidad" Width="24%"  />
+                    <RadzenDataGridColumn TItem="DetallePedido" Property="Subtotal" Title="Subtotal" FormatString="{0:C}" Width="24%" />
+                    <RadzenDataGridColumn TItem="DetallePedido" Title="Acciones" TextAlign="TextAlign.Center" Width="24%">
+                        <Template Context="data">
+                            <RadzenButton Icon="delete" ButtonStyle="ButtonStyle.Danger" Size="ButtonSize.Small" Click="@(() => EliminarPizza(data))" />
+                        </Template>
+                    </RadzenDataGridColumn>
+                </Columns>
+            </RadzenDataGrid>
+        <div Style="margin-top: 20px; display: flex; flex-direction: column; align-items: flex-end;">
+            <RadzenLabel Text="@($"Total pizzas: {total_pizza.ToString("C")}")" Style="font-size: 18px; font-weight: bold;" />
+            <RadzenLabel Text="@($"Cargo por media pizza: {total_media.ToString("C")}")" Style="font-size: 18px; font-weight: bold;" />
+            <RadzenLabel Text="@($"Cargo de delivery: {delivery.ToString("C")}")" Style="font-size: 18px; font-weight: bold;" />
+            <div Style="display: flex; flex-direction: row; align-items: center;">
+                <RadzenLabel Text="Agregados:" Style="font-size: 18px; font-weight: bold; margin-right: 10px;" />
+                @if (aBool)
+                {
+                    <RadzenTextBox Placeholder="Detalle de agregados" @bind-Value="detalle_agregado" Style="width: 100%; display: block; margin-bottom: 10px; margin-right: 10px;" disabled/>
+                    <RadzenNumeric @bind-Value="agregados" Min="0" Style="width: 100%; display: block; margin-bottom: 10px; margin-right: 10px;" disabled/>
+                    <RadzenButton Icon="delete" ButtonStyle="ButtonStyle.Danger" Size="ButtonSize.Small" Click="@(() => AgregarExtra(1))" />
+                }
+                else
+                {   
+                    <RadzenTextBox Placeholder="Detalle de agregados" @bind-Value="detalle_agregado" Style="width: 100%; display: block; margin-bottom: 10px; margin-right: 10px;" />
+                    <RadzenNumeric @bind-Value="agregados" Min="0" Style="width: 100%; display: block; margin-bottom: 10px; margin-right: 10px;" />
+                    <RadzenButton Icon="add" ButtonStyle="ButtonStyle.Success" Size="ButtonSize.Small" Click="@(() => AgregarExtra(2))" />
+                }
+                
+            </div>
+            <div Style="display: flex; flex-direction: row; align-items: center;">
+                <RadzenLabel Text="Descuento:" Style="font-size: 18px; font-weight: bold; margin-right: 10px;" />
+                @if (bBool)
+                {
+                    <RadzenTextBox Placeholder="Detalle de descuento" @bind-Value="detalle_descuento" Style="width: 100%; display: block; margin-bottom: 10px; margin-right: 10px;" disabled/>
+                    <RadzenNumeric @bind-Value="descuento" Min="0" Style="width: 100%; display: block; margin-bottom: 10px; margin-right: 10px;" disabled/>
+                    <RadzenButton Icon="delete" ButtonStyle="ButtonStyle.Danger" Size="ButtonSize.Small" Click="@(() => AgregarExtra(3))" />
+                }
+                else
+                {
+                    <RadzenTextBox Placeholder="Detalle de descuento" @bind-Value="detalle_descuento" Style="width: 100%; display: block; margin-bottom: 10px; margin-right: 10px;" />
+                    <RadzenNumeric @bind-Value="descuento" Min="0" Style="width: 100%; display: block; margin-bottom: 10px; margin-right: 10px;" />
+                    <RadzenButton Icon="add" ButtonStyle="ButtonStyle.Success" Size="ButtonSize.Small" Click="@(() => AgregarExtra(4))" />
+                }
+                
+            </div>
+            <RadzenLabel Text="@($"TOTAL: {total.ToString("C")}")" Style="font-size: 20px; font-weight: bold;" />
+        </div>
+        
+
+            <h3>Listado de pizzas</h3>
+            <RadzenTextBox Placeholder="Buscar pizza..." Change="@(args => OnSearch(args))" Style="width: 100%; margin-bottom: 10px;" />
+            <RadzenDataGrid Data="@pizzasSearch" TItem="Pizza" AllowFiltering="false" AllowPaging="true" PageSize="10" AllowSorting="true">
+                <Columns>
+                    <RadzenDataGridColumn TItem="Pizza" Property="Id" Title="ID" Width="70px" />
+                    <RadzenDataGridColumn TItem="Pizza" Property="Nombre" Title="Nombre" />
+                    <RadzenDataGridColumn TItem="Pizza" Property="Descripcion" Title="Descripción" />
+                    <RadzenDataGridColumn TItem="Pizza" Property="Precio_entera" Title="Precio Entera" FormatString="{0:C}" />
+                    <RadzenDataGridColumn TItem="Pizza" Property="Precio_media" Title="Precio Media" FormatString="{0:C}" />
+                    <RadzenDataGridColumn TItem="Pizza" Title="Acciones" TextAlign="TextAlign.Center" Width="100px">
+                        <Template Context="data">
+                            <RadzenButton Icon="radio_button_checked" ButtonStyle="ButtonStyle.Success" Size="ButtonSize.Small" Click="@(() => AgregarPizza(data, 1))" />
+                            <RadzenButton Icon="radio_button_partial" ButtonStyle="ButtonStyle.Success" Size="ButtonSize.Small" Click="@(() => AgregarPizza(data, (decimal)0.5))" />
+                        </Template>
+                    </RadzenDataGridColumn>
+                </Columns>
+            </RadzenDataGrid>
+        <div>
+            <RadzenButton Click="AgregarPedido" Text="@(pedido.Id == 0 ? "Agregar Pedido" : "Actualizar Pedido")" Icon="@(pedido.Id == 0 ? "add" : "save")" ButtonStyle="ButtonStyle.Primary" Style="margin-top: 20px;" />    
+        </div>
+        
+    </RadzenCard>  
+
+    <RadzenCard Style="margin-top: 20px;">    
+        <h3>Pedidos agregados</h3>
+        <RadzenDataGrid Data="@pedidos" TItem="Pedido" AllowFiltering="false" AllowPaging="true" PageSize="10" AllowSorting="true">
+            <Columns>
+                <RadzenDataGridColumn TItem="Pedido" Title="Pizzas" Width="30%">
+                    <Template Context="data">
+                        <span style="white-space: normal; word-wrap: break-word;">@GetDetallePizzas(data)</span>
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Pedido" Property="Cliente" Title="Cliente" />
+                <RadzenDataGridColumn TItem="Pedido" Property="Direccion" Title="Dirección" />
+                <RadzenDataGridColumn TItem="Pedido" Property="Observaciones" Title="Observaciones" />
+                <RadzenDataGridColumn TItem="Pedido" Title="Método Pago" Width="150px">
+                    <Template Context="data">
+                        <RadzenDropDown Data="@metodosPagos" @bind-Value="data.MetodoPagoId" TextProperty="Metodo" ValueProperty="Id" Change="@(args => UpdatePedidoMetodoPago(data))" Style="width: 100%;" />
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Pedido" Property="Total" Title="Total" FormatString="{0:C}" />
+                <RadzenDataGridColumn TItem="Pedido" Title="Entregado" TextAlign="TextAlign.Center">
+                    <Template Context="data">
+                        @if (data.Entregado)
+                        {
+                            <h3 style="color: green;">Entregado</h3>
+                        }
+                        else
+                        {
+                            <h3 style="color: red;">Pendiente</h3>
+                        }
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Pedido" Title="Pagado" TextAlign="TextAlign.Center">
+                    <Template Context="data">
+                        @if (data.Pagado)
+                        {
+                            <h3 style="color: green;">Pagado</h3>
+                        }
+                        else
+                        {
+                            <RadzenButton Icon="check" ButtonStyle="ButtonStyle.Success" Size="ButtonSize.Small" Click="@(() => ConfirmarPago(data))" />
+                        }
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Pedido" Title="Acciones" TextAlign="TextAlign.Center" Width="120px">
+                    <Template Context="data">
+                        @if (!data.Entregado)
+                        {
+                            <RadzenButton Icon="edit" ButtonStyle="ButtonStyle.Info" Size="ButtonSize.Small" Click="@(() => EditarPedido(data))" Style="margin-right: 5px;" />
+                            <RadzenButton Icon="check" ButtonStyle="ButtonStyle.Success" Size="ButtonSize.Small" Click="@(() => ConfirmarEntrega(data))" />
+                        }
+                    </Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+        <div style="margin-top: 20px;">
+            <RadzenTextArea Placeholder="Observaciones" @bind-Value="venta.Observaciones" Style="width: 100%; margin-bottom: 10px;" />
+        </div>
+        <div>
+            <RadzenButton Click="FinalizarVenta" Text="Finalizar Venta" Icon="check" ButtonStyle="ButtonStyle.Primary" Style="margin-top: 20px;" />    
+        </div>
+
+    </RadzenCard>
+}
+else
+{
+    <RadzenButton Click="IniciarVenta" Text="Iniciar Venta" Icon="add" ButtonStyle="ButtonStyle.Primary" />
+}
+ 
+@code
+{
+    private Venta venta = new();
+    IEnumerable<Pizza> pizzas;
+    IEnumerable<Pizza> pizzasSearch;
+    IEnumerable<Pedido> pedidos;
+    private List<DetallePedido> detallePedidos = new();
+    private Pedido pedido = new();
+    private DetallePedido detallePedido = new();
+    RadzenDataGrid<DetallePedido> gridDetalles;
+    IEnumerable<MetodoPago> metodosPagos;
+    private MetodoPago metodoPago = new();
+    private decimal total = 0;
+    private int delivery = 0;
+    private int cantidad_media = 0;
+    private int total_media = 0;
+    private decimal total_pizza = 0;
+    private decimal descuento = 0;
+    private int agregados = 0;
+    private bool aBool = false;
+    private bool bBool = false;
+    private string detalle_agregado = "";
+    private string detalle_descuento = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            pizzas = (await PizzaRepo.GetAllAsync()).Where(p => p.Activo);
+            pizzasSearch = pizzas;
+            metodosPagos = await MetodoPagoRepo.GetAllAsync();
+            try
+            {
+                delivery = await DeliveryRepo.GetPrecio();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error cargando precio delivery: {ex.Message}");
+            }
+            await CargarVenta();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error cargando pizzas: {ex.Message}");
+        }
+
+        
+    }
+    
+    private async Task CargarVenta()
+    {
+        try
+        {
+            venta = await VentaRepo.GetLastVentaAsync();
+            if (venta != null && venta.Estado)
+            {
+                await CargarPedidos();
+            }
+            else if (venta == null)
+            {
+                 venta = new Venta { Estado = false };
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error cargando venta: {ex.Message}");
+             // Fallback para venta
+             venta = new Venta { Estado = false };
+        }
+    }
+    
+    private async Task IniciarVenta()
+    {
+        Venta newVenta = new();
+        newVenta.Fecha_Inicio = DeportedPizza.Utilities.TimeHelper.GetArgentinaTime();
+        newVenta.Total = 0;
+        newVenta.Estado = true;
+        await VentaRepo.AddAsync(newVenta);
+        await CargarVenta();
+    }
+
+    private async Task CargarPedidos()
+    {
+        try
+        {
+            pedidos = (await PedidoRepo.GetAllAsyncVenta(venta.Id)).ToList();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error cargando pedidos: {ex.Message}");
+        }
+    }
+
+    private async Task AgregarPedido()
+    {
+        if (detallePedidos.Count == 0)
+        {
+            await JS.InvokeVoidAsync("Swal.fire", "Atención", "Debe cargar por lo menos una pizza", "warning");
+            return;
+        }
+
+        var result = await JS.InvokeAsync<JsonElement>("Swal.fire", new
+        {
+            title = "¿Está seguro que desea agregar el pedido?",
+            icon = "warning",
+            showCancelButton = true,
+            confirmButtonColor = "#3085d6",
+            cancelButtonColor = "#d33",
+            confirmButtonText = "Sí",
+            cancelButtonText = "No"
+        });
+
+        if (result.TryGetProperty("isConfirmed", out var isConfirmed) && isConfirmed.GetBoolean())
+        {
+            pedido.Venta = venta;
+            pedido.Fecha = DeportedPizza.Utilities.TimeHelper.GetArgentinaTime();
+            pedido.Total = total;
+            pedido.Delivery = delivery;
+            pedido.Agregado = agregados;
+            pedido.Descuento = descuento;
+            pedido.Total_pizza = total_pizza;
+            pedido.Media = total_media;
+            pedido.Detalle_agregado = detalle_agregado;
+            pedido.Detalle_descuento = detalle_descuento;
+            // pedido.MetodoPago = metodoPago; 
+
+            if (pedido.Id == 0)
+            {
+                var newId = await PedidoRepo.AddAsync(pedido);
+                await CargarDetallePedido(newId);
+            }
+            else
+            {
+                await PedidoRepo.UpdateAsync(pedido);
+                await DetallePedidoRepo.DeleteByPedidoIdAsync(pedido.Id);
+                await CargarDetallePedido(pedido.Id);
+            }
+
+            Limpiar();
+            await CargarPedidos();
+        }
+    }
+
+    private void EditarPedido(Pedido p)
+    {
+        pedido = p;
+        detallePedidos = p.DetallePedido.ToList();
+        
+        // Recalcular totales y variables de estado para la UI
+        total = p.Total;
+        delivery = p.Delivery;
+        agregados = p.Agregado;
+        descuento = p.Descuento;
+        total_pizza = p.Total_pizza;
+        total_media = p.Media; // Asumiendo que guardamos el total del recargo aquí
+        // Necesitamos recalcular cantidad_media basado en current pizzas?
+        // O mejor, recalcularlo iterando los detalles
+        RecalcularEstadoMedias();
+
+        detalle_agregado = p.Detalle_agregado ?? "";
+        detalle_descuento = p.Detalle_descuento ?? "";
+        
+        aBool = agregados > 0;
+        bBool = descuento > 0;
+    }
+
+    private void RecalcularEstadoMedias()
+    {
+        cantidad_media = 0;
+        foreach(var d in detallePedidos)
+        {
+            if (d.Cantidad % 1 == 0.5m) cantidad_media++;
+        }
+    }
+
+    private string GetDetallePizzas(Pedido p)
+    {
+        if (p.DetallePedido == null || !p.DetallePedido.Any()) return "Sin detalles";
+        return string.Join(", ", p.DetallePedido.Select(d => $"{d.Cantidad}x {d.Pizza?.Nombre}"));
+    }
+
+    private async Task UpdatePedidoMetodoPago(Pedido p)
+    {
+        await PedidoRepo.UpdateAsync(p);
+    }
+
+    private void Limpiar()
+    {
+        detallePedidos = new();
+        pedido = new();
+        total = 0;
+        cantidad_media = 0;
+        total_media = 0;
+        total_pizza = 0;
+        descuento = 0;
+        agregados = 0;
+        aBool = false;
+        bBool = false;
+        detalle_agregado = "";
+        detalle_descuento = "";
+    }
+
+    private async Task CargarDetallePedido(int pedidoId)
+    {
+        try
+        {
+            foreach (var detalle in detallePedidos)
+            {
+                detalle.PedidoId = pedidoId;
+                detalle.Id = 0; // Reset ID para asegurar inserción como nuevo registro
+                await DetallePedidoRepo.AddAsync(detalle);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error cargando detalle pedido: {ex.Message}");
+        }
+    }
+
+    private void OnSearch(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            pizzasSearch = pizzas;
+        }
+        else
+        {
+            pizzasSearch = pizzas.Where(p => p.Nombre.Contains(text, StringComparison.OrdinalIgnoreCase)).ToList();
+        }
+    }
+
+    private async Task AgregarPizza(Pizza pizza, decimal cantidad)
+    {
+        var detalle = detallePedidos.FirstOrDefault(d => d.PizzaId == pizza.Id);
+        decimal precioAgregar = 0;
+        
+        if (detallePedidos.Count == 0)
+        {
+            total += delivery;
+        }
+
+        // Determinar precio según cantidad (entera vs media)
+        if (cantidad == 1)
+        {
+            precioAgregar = pizza.Precio_entera;
+        }
+        else if (cantidad == 0.5m)
+        {
+            precioAgregar = pizza.Precio_media;
+        }
+        else
+        {
+            precioAgregar = pizza.Precio_entera * cantidad;
+        }
+
+        // --- LÓGICA DE CARGO POR MEDIA PIZZA ---
+        int old_total_media = total_media;
+
+        if (cantidad == 0.5m)
+        {
+            if (detalle != null)
+            {
+                // Si ya existe, chequeamos si al sumar 0.5 completamos un entero
+                // Si detalle.Cantidad tiene decimal .5 (ej 0.5, 1.5), al sumar 0.5 queda entero (1.0, 2.0).
+                // Entonces deja de ser "media suelta".
+                if (detalle.Cantidad % 1 == 0.5m)
+                {
+                    cantidad_media--; 
+                }
+                else
+                {
+                    // Si era entero (ej 1.0), al sumar 0.5 pasa a ser media suelta (1.5).
+                    cantidad_media++;
+                }
+            }
+            else
+            {
+                // Pizza nueva de 0.5 -> aumenta conteo de medias
+                cantidad_media++;
+            }
+        }
+        
+        // Recalcular el total de recargos (500 en la primera mitad de cada par)
+        total_media = ((cantidad_media + 1) / 2) * 500;
+        
+        // Actualizar el Total General sumando precio producto + diferencia de recargo
+        total += precioAgregar + (total_media - old_total_media);
+        // ----------------------------------------
+
+        if (detalle != null)
+        {
+            detalle.Cantidad += cantidad;
+            detalle.Subtotal += precioAgregar;
+            total_pizza += precioAgregar;
+        }
+        else
+        {
+            detallePedidos.Add(new DetallePedido
+            {
+                PizzaId = pizza.Id,
+                Pizza = pizza,
+                Cantidad = cantidad,
+                Subtotal = precioAgregar,
+                Precio = precioAgregar 
+            });
+            total_pizza += precioAgregar;
+        }
+
+        if (gridDetalles != null)
+        {
+            await gridDetalles.Reload();
+        }
+    }
+
+    private async Task EliminarPizza(DetallePedido detalle)
+    {
+        detallePedidos.Remove(detalle);
+        total -= detalle.Subtotal;
+        total_pizza -= detalle.Subtotal;
+
+        // --- LÓGICA DE CARGO POR MEDIA PIZZA ---
+        int old_total_media = total_media;
+
+        // Si lo que borramos era una "media suelta" (terminaba en .5), restamos 1 al conteo
+        if (detalle.Cantidad % 1 == 0.5m)
+        {
+            cantidad_media--;
+        }
+        // Nota: si borramos algo entero (1.0, 2.0), no afecta a cantidad_media (medias sueltas)
+
+        // Recalcular (500 en la primera mitad de cada par)
+        total_media = ((cantidad_media + 1) / 2) * 500;
+
+        // Ajustar total con la diferencia (puede restar o quedar igual)
+        total += (total_media - old_total_media);
+        // ----------------------------------------
+        
+        if (gridDetalles != null)
+        {
+            await gridDetalles.Reload();
+        }
+        if (detallePedidos.Count == 0)
+        {
+            total -= delivery;
+        }
+    }
+
+    private async Task AgregarExtra(int tipo)
+    {
+        if (tipo == 1)
+        {
+            total -= agregados;
+            agregados = 0;
+            detalle_agregado = "";
+            aBool = false;
+        }
+        else if (tipo == 2)
+        {
+            if (agregados < 0)
+            {
+                await JS.InvokeVoidAsync("Swal.fire", "Atención", "El agregado no puede ser menor a 0", "warning");
+                return;
+            }
+            total += agregados;
+            aBool = true;
+        }
+        else if (tipo == 3)
+        {
+            total += descuento;
+            descuento = 0;
+            detalle_descuento = "";
+            bBool = false;
+        }
+        else if (tipo == 4)
+        {
+            if (total - descuento < 0)
+            {
+                await JS.InvokeVoidAsync("Swal.fire", "Atención", "El descuento no puede ser mayor al total", "warning");
+                return;
+            }
+            total -= descuento;
+            bBool = true;
+        }
+        
+    }
+
+    private async Task ConfirmarEntrega(Pedido pedido)
+    {
+        pedido.Entregado = true;
+        await PedidoRepo.UpdateAsync(pedido);
+    }
+
+    private async Task ConfirmarPago(Pedido pedido)
+    {
+        pedido.Pagado = true;
+        await PedidoRepo.UpdateAsync(pedido);
+    }
+
+    private async Task FinalizarVenta()
+    {
+        var result = await JS.InvokeAsync<JsonElement>("Swal.fire", new
+        {
+            title = "¿Está seguro que desea cerrar la venta?",
+            icon = "warning",
+            showCancelButton = true,
+            confirmButtonColor = "#3085d6",
+            cancelButtonColor = "#d33",
+            confirmButtonText = "Sí",
+            cancelButtonText = "No"
+        });
+
+        if (result.TryGetProperty("isConfirmed", out var isConfirmed) && isConfirmed.GetBoolean())
+        {
+            venta.Fecha_Fin = DeportedPizza.Utilities.TimeHelper.GetArgentinaTime();
+            venta.Estado = false;
+            venta.Total = pedidos.Sum(p => p.Total);
+            venta.TotalEfectivo = pedidos.Where(p => p.MetodoPagoId == 1).Sum(p => p.Total);
+            venta.TotalTransferencia = pedidos.Where(p => p.MetodoPagoId == 2).Sum(p => p.Total);
+            venta.TotalOtro = pedidos.Where(p => p.MetodoPagoId != 1 && p.MetodoPagoId != 2).Sum(p => p.Total);
+            await VentaRepo.UpdateAsync(venta);
+        }
+    }
+}

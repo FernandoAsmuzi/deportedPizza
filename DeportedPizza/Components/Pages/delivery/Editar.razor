@@ -1,0 +1,40 @@
+@page "/delivery/editar"
+@attribute [Authorize(Roles = "Admin")]
+
+@using DeportedPizza.Repositorios.Interfaces
+@using DeportedPizza.Models
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.AspNetCore.Components.Forms
+@using Radzen
+@using Radzen.Blazor
+@inject IDeliveryRepositorio DeliveryRepo
+@inject IWebHostEnvironment Environment
+@inject NavigationManager navManager
+
+<h2>Editar precio de delivery</h2>
+
+<RadzenLabel Text="@($"PRECIO DELIVERY ACTUAL: {precio.ToString("C")}")" Style="font-size: 15px; font-weight: bold; width: 25%;" />
+
+<RadzenTemplateForm TItem="Delivery" Data="@delivery" Submit="@GuardarPrecio">
+    <RadzenLabel Text="INGRESE PRECIO NUEVO:" Style="font-size: 15px; font-weight: bold; width: 25%;" />
+    <RadzenNumeric @bind-Value="delivery.Precio" Name="Precio" Placeholder="Precio" Style="width: 25%; display: block; margin-bottom: 10px;" />
+    <RadzenButton ButtonType="ButtonType.Submit" Text="Guardar" Icon="save" ButtonStyle="ButtonStyle.Primary" />
+</RadzenTemplateForm>
+
+@code {
+    private decimal precio = 0;
+    private Delivery delivery = new Delivery();
+
+    protected override async Task OnInitializedAsync()
+    {
+        delivery = await DeliveryRepo.GetLastDeliveryAsync();
+        precio = delivery.Precio;
+    }
+
+    private async Task GuardarPrecio()
+    {   
+        await DeliveryRepo.UpdateAsync(delivery);
+        precio = delivery.Precio;
+        navManager.NavigateTo("/delivery/editar", true);
+    }
+}

@@ -1,0 +1,40 @@
+wwwroot\app.css
+wwwroot\assets\img\banner\banner.png
+wwwroot\assets\img\galeria\001.jpg
+wwwroot\assets\img\galeria\002.jpg
+wwwroot\assets\img\galeria\003.jpg
+wwwroot\assets\img\galeria\004.jpg
+wwwroot\assets\img\galeria\005.jpg
+wwwroot\assets\img\galeria\006.jpg
+wwwroot\assets\img\galeria\007.jpg
+wwwroot\assets\img\galeria\008.jpg
+wwwroot\assets\img\galeria\009.jpg
+wwwroot\assets\img\galeria\010.jpg
+wwwroot\assets\img\galeria\011.jpg
+wwwroot\assets\img\galeria\012.jpg
+wwwroot\assets\img\galeria\013.jpg
+wwwroot\assets\img\galeria\014.jpg
+wwwroot\assets\img\galeria\015.jpg
+wwwroot\assets\img\galeria\016.jpg
+wwwroot\assets\img\galeria\017.jpg
+wwwroot\assets\img\galeria\018.jpg
+wwwroot\assets\img\galeria\019.jpg
+wwwroot\assets\img\galeria\020.jpg
+wwwroot\assets\img\galeria\021.jpg
+wwwroot\assets\img\galeria\022.jpg
+wwwroot\assets\img\logo\logo.png
+wwwroot\assets\img\pizzas\Amsterdam.jpg
+wwwroot\assets\img\pizzas\Berlín.jpg
+wwwroot\assets\img\pizzas\Buenos Aires.jpg
+wwwroot\assets\img\pizzas\Cadiz.jpg
+wwwroot\assets\img\pizzas\Chicago.jpg
+wwwroot\assets\img\pizzas\Doble Roma.jpg
+wwwroot\assets\img\pizzas\Hawai.jpg
+wwwroot\assets\img\pizzas\Londres.png
+wwwroot\assets\img\pizzas\Madrid.jpg
+wwwroot\assets\img\pizzas\Napoles.jpg
+wwwroot\assets\img\pizzas\New York.jpg
+wwwroot\assets\img\pizzas\Paris.jpg
+wwwroot\assets\img\pizzas\Quito.jpg
+wwwroot\assets\img\pizzas\Roma.jpg
+wwwroot\assets\img\pizzas\Sinaloa.jpg

@@ -15,17 +15,20 @@ namespace DeportedPizza.Models
         
         // AGREGADOS
         public int Delivery { get; set; }
-        public string? Detalle_agregado { get; set; }
+        public string? DetalleAgregado { get; set; }
         public int Agregado { get; set; }
         public int Media { get; set; }
         public decimal Descuento { get; set; }
-        public string? Detalle_descuento { get; set; }
+        public string? DetalleDescuento { get; set; }
 
         // BOOL DE ENTREGADO Y TOTAL
         public bool Entregado { get; set; } = false;
         public bool Pagado { get; set; } = false;
-        public decimal Total_pizza { get; set; }
+        public decimal TotalPizza { get; set; }
         public decimal Total { get; set; }
+
+        //BOOL DE ACTIVO
+        public bool Activo { get; set; } = true;
 
         public Venta? Venta { get; set; }
         public int? MetodoPagoId { get; set; }

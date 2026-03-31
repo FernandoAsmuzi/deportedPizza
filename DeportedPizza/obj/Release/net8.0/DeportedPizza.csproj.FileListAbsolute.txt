@@ -136,3 +136,4 @@ C:\Users\Fernando Asmuzi\source\repos\DeportedPizza\DeportedPizza\obj\Release\ne
 C:\Users\Fernando Asmuzi\source\repos\DeportedPizza\DeportedPizza\bin\Release\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 C:\Users\Fernando Asmuzi\source\repos\DeportedPizza\DeportedPizza\bin\Release\net8.0\Microsoft.AspNetCore.Identity.UI.dll
 C:\Users\Fernando Asmuzi\source\repos\DeportedPizza\DeportedPizza\obj\Release\net8.0\DeportedPizza.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\Fernando Asmuzi\source\repos\DeportedPizza\DeportedPizza\obj\Release\net8.0\DeportedPizza.sourcelink.json

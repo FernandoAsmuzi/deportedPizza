@@ -5,58 +5,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|c:\\users\\fernando asmuzi\\source\\repos\\deportedpizza\\deportedpizza\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|solutionrelative:deportedpizza\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|c:\\users\\fernando asmuzi\\source\\repos\\deportedpizza\\deportedpizza\\services\\pizzahub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|solutionrelative:deportedpizza\\services\\pizzahub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|c:\\users\\fernando asmuzi\\source\\repos\\deportedpizza\\deportedpizza\\components\\pages\\ventas\\detalleventa.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|solutionrelative:deportedpizza\\components\\pages\\ventas\\detalleventa.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Pages\\Pizzas.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DeportedPizza\\Pages\\Pizzas.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|c:\\users\\fernando asmuzi\\source\\repos\\deportedpizza\\deportedpizza\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|solutionrelative:deportedpizza\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|c:\\users\\fernando asmuzi\\source\\repos\\deportedpizza\\deportedpizza\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|solutionrelative:deportedpizza\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|c:\\users\\fernando asmuzi\\source\\repos\\deportedpizza\\deportedpizza\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|solutionrelative:deportedpizza\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|c:\\users\\fernando asmuzi\\source\\repos\\deportedpizza\\deportedpizza\\components\\routes.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|solutionrelative:deportedpizza\\components\\routes.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|c:\\users\\fernando asmuzi\\source\\repos\\deportedpizza\\deportedpizza\\components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|solutionrelative:deportedpizza\\components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|c:\\users\\fernando asmuzi\\source\\repos\\deportedpizza\\deportedpizza\\components\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|solutionrelative:deportedpizza\\components\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|c:\\users\\fernando asmuzi\\source\\repos\\deportedpizza\\deportedpizza\\models\\pizza.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|solutionrelative:deportedpizza\\models\\pizza.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|c:\\users\\fernando asmuzi\\source\\repos\\deportedpizza\\deportedpizza\\data\\dbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|solutionrelative:deportedpizza\\data\\dbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|c:\\users\\fernando asmuzi\\source\\repos\\deportedpizza\\deportedpizza\\repositorios\\repositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|solutionrelative:deportedpizza\\repositorios\\repositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|c:\\users\\fernando asmuzi\\source\\repos\\deportedpizza\\deportedpizza\\repositorios\\interfaces\\irepositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B8C5E84-C06E-4103-9252-A2DDFABB194F}|DeportedPizza\\DeportedPizza.csproj|solutionrelative:deportedpizza\\repositorios\\interfaces\\irepositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -65,45 +13,9 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 620,
-          "SelectedChildIndex": 3,
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "DetalleVenta.razor",
-              "DocumentMoniker": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Components\\Pages\\ventas\\DetalleVenta.razor",
-              "RelativeDocumentMoniker": "DeportedPizza\\Components\\Pages\\ventas\\DetalleVenta.razor",
-              "ToolTip": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Components\\Pages\\ventas\\DetalleVenta.razor",
-              "RelativeToolTip": "DeportedPizza\\Components\\Pages\\ventas\\DetalleVenta.razor",
-              "ViewState": "AgIAADYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-02-20T23:05:44.542Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Pizzas.razor",
-              "DocumentMoniker": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Pages\\Pizzas.razor",
-              "RelativeDocumentMoniker": "DeportedPizza\\Pages\\Pizzas.razor",
-              "ToolTip": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Pages\\Pizzas.razor",
-              "RelativeToolTip": "DeportedPizza\\Pages\\Pizzas.razor",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-18T22:01:04.458Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "PizzaHub.cs",
-              "DocumentMoniker": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Services\\PizzaHub.cs",
-              "RelativeDocumentMoniker": "DeportedPizza\\Services\\PizzaHub.cs",
-              "ToolTip": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Services\\PizzaHub.cs",
-              "RelativeToolTip": "DeportedPizza\\Services\\PizzaHub.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-18T22:08:32.453Z"
-            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -112,132 +24,10 @@
               "RelativeDocumentMoniker": "DeportedPizza\\appsettings.json",
               "ToolTip": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\appsettings.json",
               "RelativeToolTip": "DeportedPizza\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-09-18T22:06:20.891Z",
+              "WhenOpened": "2026-03-30T22:03:27.617Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Program.cs",
-              "RelativeDocumentMoniker": "DeportedPizza\\Program.cs",
-              "ToolTip": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Program.cs",
-              "RelativeToolTip": "DeportedPizza\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-18T22:03:13.488Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "_Imports.razor",
-              "DocumentMoniker": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Components\\_Imports.razor",
-              "RelativeDocumentMoniker": "DeportedPizza\\Components\\_Imports.razor",
-              "ToolTip": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Components\\_Imports.razor",
-              "RelativeToolTip": "DeportedPizza\\Components\\_Imports.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-18T22:16:33.229Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Home.razor",
-              "DocumentMoniker": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Components\\Pages\\Home.razor",
-              "RelativeDocumentMoniker": "DeportedPizza\\Components\\Pages\\Home.razor",
-              "ToolTip": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Components\\Pages\\Home.razor",
-              "RelativeToolTip": "DeportedPizza\\Components\\Pages\\Home.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-18T22:24:23.467Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "IRepositorio.cs",
-              "DocumentMoniker": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Repositorios\\Interfaces\\IRepositorio.cs",
-              "RelativeDocumentMoniker": "DeportedPizza\\Repositorios\\Interfaces\\IRepositorio.cs",
-              "ToolTip": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Repositorios\\Interfaces\\IRepositorio.cs",
-              "RelativeToolTip": "DeportedPizza\\Repositorios\\Interfaces\\IRepositorio.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-18T21:56:50.291Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "Pizza.cs",
-              "DocumentMoniker": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Models\\Pizza.cs",
-              "RelativeDocumentMoniker": "DeportedPizza\\Models\\Pizza.cs",
-              "ToolTip": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Models\\Pizza.cs",
-              "RelativeToolTip": "DeportedPizza\\Models\\Pizza.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-18T21:54:56.445Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "Repositorio.cs",
-              "DocumentMoniker": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Repositorios\\Repositorio.cs",
-              "RelativeDocumentMoniker": "DeportedPizza\\Repositorios\\Repositorio.cs",
-              "ToolTip": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Repositorios\\Repositorio.cs",
-              "RelativeToolTip": "DeportedPizza\\Repositorios\\Repositorio.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAZAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-18T21:56:38.283Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "App.razor",
-              "DocumentMoniker": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Components\\App.razor",
-              "RelativeDocumentMoniker": "DeportedPizza\\Components\\App.razor",
-              "ToolTip": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Components\\App.razor",
-              "RelativeToolTip": "DeportedPizza\\Components\\App.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAABDAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-18T22:17:43.219Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Routes.razor",
-              "DocumentMoniker": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Components\\Routes.razor",
-              "RelativeDocumentMoniker": "DeportedPizza\\Components\\Routes.razor",
-              "ToolTip": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Components\\Routes.razor",
-              "RelativeToolTip": "DeportedPizza\\Components\\Routes.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-18T22:24:07.282Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "MainLayout.razor",
-              "DocumentMoniker": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Components\\Layout\\MainLayout.razor",
-              "RelativeDocumentMoniker": "DeportedPizza\\Components\\Layout\\MainLayout.razor",
-              "ToolTip": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Components\\Layout\\MainLayout.razor",
-              "RelativeToolTip": "DeportedPizza\\Components\\Layout\\MainLayout.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-18T22:24:17.972Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "DbContext.cs",
-              "DocumentMoniker": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Data\\DbContext.cs",
-              "RelativeDocumentMoniker": "DeportedPizza\\Data\\DbContext.cs",
-              "ToolTip": "C:\\Users\\Fernando Asmuzi\\source\\repos\\DeportedPizza\\DeportedPizza\\Data\\DbContext.cs",
-              "RelativeToolTip": "DeportedPizza\\Data\\DbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-18T21:53:58.403Z"
             }
           ]
         }

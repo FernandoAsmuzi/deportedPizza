@@ -95,6 +95,9 @@ namespace DeportedPizza.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("Activo")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<int>("Agregado")
                         .HasColumnType("int");
 
@@ -107,10 +110,10 @@ namespace DeportedPizza.Migrations
                     b.Property<decimal>("Descuento")
                         .HasColumnType("decimal(65,30)");
 
-                    b.Property<string>("Detalle_agregado")
+                    b.Property<string>("DetalleAgregado")
                         .HasColumnType("longtext");
 
-                    b.Property<string>("Detalle_descuento")
+                    b.Property<string>("DetalleDescuento")
                         .HasColumnType("longtext");
 
                     b.Property<string>("Direccion")
@@ -137,7 +140,7 @@ namespace DeportedPizza.Migrations
                     b.Property<decimal>("Total")
                         .HasColumnType("decimal(65,30)");
 
-                    b.Property<decimal>("Total_pizza")
+                    b.Property<decimal>("TotalPizza")
                         .HasColumnType("decimal(65,30)");
 
                     b.Property<int?>("VentaId")
@@ -173,10 +176,10 @@ namespace DeportedPizza.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<decimal>("Precio_entera")
+                    b.Property<decimal>("PrecioEntera")
                         .HasColumnType("decimal(65,30)");
 
-                    b.Property<decimal>("Precio_media")
+                    b.Property<decimal>("PrecioMedia")
                         .HasColumnType("decimal(65,30)");
 
                     b.HasKey("Id");
@@ -195,10 +198,10 @@ namespace DeportedPizza.Migrations
                     b.Property<bool>("Estado")
                         .HasColumnType("tinyint(1)");
 
-                    b.Property<DateTime>("Fecha_Fin")
+                    b.Property<DateTime>("FechaFin")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<DateTime>("Fecha_Inicio")
+                    b.Property<DateTime>("FechaInicio")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("Observaciones")

@@ -13,10 +13,10 @@ namespace DeportedPizza.Models
         public string? Descripcion { get; set; }
 
         [Range(0.01, double.MaxValue)]
-        public decimal Precio_entera { get; set; }
+        public decimal PrecioEntera { get; set; }
 
         [Range(0.01, double.MaxValue)]
-        public decimal Precio_media { get; set; }
+        public decimal PrecioMedia { get; set; }
 
         public string? Foto { get; set; }
 

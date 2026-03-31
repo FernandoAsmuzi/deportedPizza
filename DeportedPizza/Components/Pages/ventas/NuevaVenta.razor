@@ -24,7 +24,7 @@
 {
     <RadzenCard>
         <h1 Style="color: green;">Venta Abierta</h1>
-        <h3>Fecha y hora de inicio: @venta.Fecha_Inicio</h3>
+        <h3>Fecha y hora de inicio: @venta.FechaInicio</h3>
     </RadzenCard>
 
     <RadzenCard Style="margin-top: 20px;">    
@@ -113,8 +113,8 @@
                     <RadzenDataGridColumn TItem="Pizza" Property="Id" Title="ID" Width="70px" />
                     <RadzenDataGridColumn TItem="Pizza" Property="Nombre" Title="Nombre" />
                     <RadzenDataGridColumn TItem="Pizza" Property="Descripcion" Title="Descripción" />
-                    <RadzenDataGridColumn TItem="Pizza" Property="Precio_entera" Title="Precio Entera" FormatString="{0:C}" />
-                    <RadzenDataGridColumn TItem="Pizza" Property="Precio_media" Title="Precio Media" FormatString="{0:C}" />
+                    <RadzenDataGridColumn TItem="Pizza" Property="PrecioEntera" Title="Precio Entera" FormatString="{0:C}" />
+                    <RadzenDataGridColumn TItem="Pizza" Property="PrecioMedia" Title="Precio Media" FormatString="{0:C}" />
                     <RadzenDataGridColumn TItem="Pizza" Title="Acciones" TextAlign="TextAlign.Center" Width="100px">
                         <Template Context="data">
                             <RadzenButton Icon="radio_button_checked" ButtonStyle="ButtonStyle.Success" Size="ButtonSize.Small" Click="@(() => AgregarPizza(data, 1))" />
@@ -149,35 +149,53 @@
                 <RadzenDataGridColumn TItem="Pedido" Property="Total" Title="Total" FormatString="{0:C}" />
                 <RadzenDataGridColumn TItem="Pedido" Title="Entregado" TextAlign="TextAlign.Center">
                     <Template Context="data">
-                        @if (data.Entregado)
+                        @if (data.Entregado && data.Activo)
                         {
                             <h3 style="color: green;">Entregado</h3>
                         }
-                        else
+                        else if(!data.Entregado && data.Activo)
                         {
                             <h3 style="color: red;">Pendiente</h3>
+                        }
+                        else
+                        {
+                            <h3 style="color: red;">Eliminado</h3>
                         }
                     </Template>
                 </RadzenDataGridColumn>
                 <RadzenDataGridColumn TItem="Pedido" Title="Pagado" TextAlign="TextAlign.Center">
                     <Template Context="data">
-                        @if (data.Pagado)
+                        @if (data.Activo)
                         {
-                            <h3 style="color: green;">Pagado</h3>
+                            @if (data.Pagado)
+                            {
+                                <h3 style="color: green;">Pagado</h3>
+                            }
+                            else
+                            {
+                                <RadzenButton Icon="check" ButtonStyle="ButtonStyle.Success" Title="Confirmar pago" Size="ButtonSize.Small" Click="@(() => ConfirmarPago(data))" />
+                            }
                         }
                         else
                         {
-                            <RadzenButton Icon="check" ButtonStyle="ButtonStyle.Success" Size="ButtonSize.Small" Click="@(() => ConfirmarPago(data))" />
+                            <h3 style="color: red;">Eliminado</h3>
                         }
                     </Template>
                 </RadzenDataGridColumn>
                 <RadzenDataGridColumn TItem="Pedido" Title="Acciones" TextAlign="TextAlign.Center" Width="120px">
                     <Template Context="data">
-                        @if (!data.Entregado)
+                        @if (data.Activo)
                         {
-                            <RadzenButton Icon="edit" ButtonStyle="ButtonStyle.Info" Size="ButtonSize.Small" Click="@(() => EditarPedido(data))" Style="margin-right: 5px;" />
-                            <RadzenButton Icon="check" ButtonStyle="ButtonStyle.Success" Size="ButtonSize.Small" Click="@(() => ConfirmarEntrega(data))" />
+                            <RadzenButton Icon="edit" ButtonStyle="ButtonStyle.Info" Title="Editar" Size="ButtonSize.Small" Click="@(() => EditarPedido(data))" Style="margin-right: 5px;" />
+                            @if (!data.Entregado)
+                            {
+                                <RadzenButton Icon="check" ButtonStyle="ButtonStyle.Success" Title="Confirmar entrega" Size="ButtonSize.Small" Click="@(() => ConfirmarEntrega(data))" Style="margin-right: 5px;"  />
+                                <RadzenButton Icon="delete" ButtonStyle="ButtonStyle.Danger" Title="Eliminar" Size="ButtonSize.Small" Click="@(() => DesactivarPedido(data))"/>
+                            }
+                        }else{
+                            <RadzenButton Icon="add" ButtonStyle="ButtonStyle.Success" Title="Activar" Size="ButtonSize.Small" Click="@(() => ActivarPedido(data))"/>
                         }
+
                     </Template>
                 </RadzenDataGridColumn>
             </Columns>
@@ -270,7 +288,7 @@ else
     private async Task IniciarVenta()
     {
         Venta newVenta = new();
-        newVenta.Fecha_Inicio = DeportedPizza.Utilities.TimeHelper.GetArgentinaTime();
+        newVenta.FechaInicio = DeportedPizza.Utilities.TimeHelper.GetArgentinaTime();
         newVenta.Total = 0;
         newVenta.Estado = true;
         await VentaRepo.AddAsync(newVenta);
@@ -316,10 +334,10 @@ else
             pedido.Delivery = delivery;
             pedido.Agregado = agregados;
             pedido.Descuento = descuento;
-            pedido.Total_pizza = total_pizza;
+            pedido.TotalPizza = total_pizza;
             pedido.Media = total_media;
-            pedido.Detalle_agregado = detalle_agregado;
-            pedido.Detalle_descuento = detalle_descuento;
+            pedido.DetalleAgregado = detalle_agregado;
+            pedido.DetalleDescuento = detalle_descuento;
             // pedido.MetodoPago = metodoPago; 
 
             if (pedido.Id == 0)
@@ -349,14 +367,14 @@ else
         delivery = p.Delivery;
         agregados = p.Agregado;
         descuento = p.Descuento;
-        total_pizza = p.Total_pizza;
+        total_pizza = p.TotalPizza;
         total_media = p.Media; // Asumiendo que guardamos el total del recargo aquí
         // Necesitamos recalcular cantidad_media basado en current pizzas?
         // O mejor, recalcularlo iterando los detalles
         RecalcularEstadoMedias();
 
-        detalle_agregado = p.Detalle_agregado ?? "";
-        detalle_descuento = p.Detalle_descuento ?? "";
+        detalle_agregado = p.DetalleAgregado ?? "";
+        detalle_descuento = p.DetalleDescuento ?? "";
         
         aBool = agregados > 0;
         bBool = descuento > 0;
@@ -440,15 +458,15 @@ else
         // Determinar precio según cantidad (entera vs media)
         if (cantidad == 1)
         {
-            precioAgregar = pizza.Precio_entera;
+            precioAgregar = pizza.PrecioEntera;
         }
         else if (cantidad == 0.5m)
         {
-            precioAgregar = pizza.Precio_media;
+            precioAgregar = pizza.PrecioMedia;
         }
         else
         {
-            precioAgregar = pizza.Precio_entera * cantidad;
+            precioAgregar = pizza.PrecioEntera * cantidad;
         }
 
         // --- LÓGICA DE CARGO POR MEDIA PIZZA ---
@@ -594,6 +612,20 @@ else
         await PedidoRepo.UpdateAsync(pedido);
     }
 
+    private async Task DesactivarPedido(Pedido pedido)
+    {
+        pedido.Activo = false;
+        pedido.Pagado = false;
+        pedido.Entregado = false;
+        await PedidoRepo.UpdateAsync(pedido);
+    }
+
+    private async Task ActivarPedido(Pedido pedido)
+    {
+        pedido.Activo = true;
+        await PedidoRepo.UpdateAsync(pedido);
+    }
+
     private async Task FinalizarVenta()
     {
         var result = await JS.InvokeAsync<JsonElement>("Swal.fire", new
@@ -609,12 +641,12 @@ else
 
         if (result.TryGetProperty("isConfirmed", out var isConfirmed) && isConfirmed.GetBoolean())
         {
-            venta.Fecha_Fin = DeportedPizza.Utilities.TimeHelper.GetArgentinaTime();
+            venta.FechaFin = DeportedPizza.Utilities.TimeHelper.GetArgentinaTime();
             venta.Estado = false;
-            venta.Total = pedidos.Sum(p => p.Total);
-            venta.TotalEfectivo = pedidos.Where(p => p.MetodoPagoId == 1).Sum(p => p.Total);
-            venta.TotalTransferencia = pedidos.Where(p => p.MetodoPagoId == 2).Sum(p => p.Total);
-            venta.TotalOtro = pedidos.Where(p => p.MetodoPagoId != 1 && p.MetodoPagoId != 2).Sum(p => p.Total);
+            venta.Total = pedidos.Where(p => p.Activo).Sum(p => p.Total);
+            venta.TotalEfectivo = pedidos.Where(p => p.MetodoPagoId == 1 && p.Activo).Sum(p => p.Total);
+            venta.TotalTransferencia = pedidos.Where(p => p.MetodoPagoId == 2 && p.Activo).Sum(p => p.Total);
+            venta.TotalOtro = pedidos.Where(p => p.MetodoPagoId != 1 && p.MetodoPagoId != 2 && p.Activo).Sum(p => p.Total);
             await VentaRepo.UpdateAsync(venta);
         }
     }

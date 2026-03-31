@@ -10,8 +10,8 @@ namespace DeportedPizza.Models
         public decimal TotalEfectivo { get; set; }
         public decimal TotalTransferencia { get; set; }
         public decimal TotalOtro { get; set; }
-        public DateTime Fecha_Inicio { get; set; } = DeportedPizza.Utilities.TimeHelper.GetArgentinaTime();
-        public DateTime Fecha_Fin { get; set; }
+        public DateTime FechaInicio { get; set; } = DeportedPizza.Utilities.TimeHelper.GetArgentinaTime();
+        public DateTime FechaFin { get; set; }
         public bool Estado { get; set; } = true;
         public string? Observaciones { get; set; } 
         public List<Pedido> Pedido { get; set; } = new();

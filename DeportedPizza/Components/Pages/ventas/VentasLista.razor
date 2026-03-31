@@ -17,8 +17,8 @@
     <RadzenDataGrid Data="@ventas" TItem="Venta" AllowFiltering="false" AllowPaging="true" PageSize="10" AllowSorting="true">
         <Columns>
             <RadzenDataGridColumn TItem="Venta" Property="Id" Title="ID" Width="50px" />
-            <RadzenDataGridColumn TItem="Venta" Property="Fecha_Inicio" Title="Fecha de inicio" />
-            <RadzenDataGridColumn TItem="Venta" Property="Fecha_Fin" Title="Fecha de cierre" />
+            <RadzenDataGridColumn TItem="Venta" Property="FechaInicio" Title="Fecha de inicio" />
+            <RadzenDataGridColumn TItem="Venta" Property="FechaFin" Title="Fecha de cierre" />
             <RadzenDataGridColumn TItem="Venta" Property="Total" Title="Total" FormatString="{0:C}" />
             <RadzenDataGridColumn TItem="Venta" Title="Acciones" TextAlign="TextAlign.Center" Width="100px">
                 <Template Context="data">

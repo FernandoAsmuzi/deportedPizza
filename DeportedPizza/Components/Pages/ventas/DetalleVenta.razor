@@ -22,11 +22,11 @@
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.SpaceBetween" AlignItems="AlignItems.Center" Gap="1rem">
             <RadzenStack Gap="0">
                 <RadzenText TextStyle="TextStyle.Overline" class="rz-display-flex rz-mt-2 rz-my-0">Fecha Inicio</RadzenText>
-                <RadzenText TextStyle="TextStyle.Body1"><b>@venta.Fecha_Inicio.ToString("g")</b></RadzenText>
-                @if (venta.Fecha_Fin != DateTime.MinValue)
+                <RadzenText TextStyle="TextStyle.Body1"><b>@venta.FechaInicio.ToString("g")</b></RadzenText>
+                @if (venta.FechaFin != DateTime.MinValue)
                 {
                     <RadzenText TextStyle="TextStyle.Overline" class="rz-display-flex rz-mt-4 rz-mb-0">Fecha Fin</RadzenText>
-                    <RadzenText TextStyle="TextStyle.Body1"><b>@venta.Fecha_Fin.ToString("g")</b></RadzenText>
+                    <RadzenText TextStyle="TextStyle.Body1"><b>@venta.FechaFin.ToString("g")</b></RadzenText>
                 }
             </RadzenStack>
             
@@ -51,7 +51,7 @@
            </RadzenStack>
             <RadzenStack Gap="0">
                <RadzenText TextStyle="TextStyle.Overline">Pedidos</RadzenText>
-               <RadzenText TextStyle="TextStyle.Body1"><b>@venta.Pedido.Count()</b></RadzenText>
+               <RadzenText TextStyle="TextStyle.Body1"><b>@venta.Pedido.Where(p => p.Activo).Count()</b></RadzenText>
            </RadzenStack>
            <RadzenStack Gap="0">
                <RadzenText TextStyle="TextStyle.Overline">Pizzas</RadzenText>
@@ -124,24 +124,31 @@
             </RadzenDataGrid>
 
             <RadzenStack Orientation="Orientation.Vertical" Gap="0.5rem" AlignItems="AlignItems.End" class="rz-mt-4">
-                 @if(pedido.Total_pizza > 0) { <RadzenText TextStyle="TextStyle.Caption">Pizzas: <b>@pedido.Total_pizza.ToString("C")</b></RadzenText> }
-                 @if(pedido.Delivery > 0) { <RadzenText TextStyle="TextStyle.Caption">Delivery: <b>@pedido.Delivery.ToString("C")</b></RadzenText> }
-                 @if(pedido.Media > 0) { <RadzenText TextStyle="TextStyle.Caption">Recargo Media: <b>@pedido.Media.ToString("C")</b></RadzenText> }
-                 @if(pedido.Agregado > 0) { 
-                     <RadzenText TextStyle="TextStyle.Caption" Title="@pedido.Detalle_agregado">
-                         Agregados (@pedido.Detalle_agregado): <b>@pedido.Agregado.ToString("C")</b>
-                     </RadzenText> 
-                 }
-                 @if(pedido.Descuento > 0) { 
-                     <RadzenText TextStyle="TextStyle.Caption" class="rz-color-danger" Title="@pedido.Detalle_descuento">
-                         Descuento (@pedido.Detalle_descuento): <b>-@pedido.Descuento.ToString("C")</b>
-                     </RadzenText> 
-                 }
+                @if(pedido.Activo)
+                {
+                    @if(pedido.TotalPizza > 0) { <RadzenText TextStyle="TextStyle.Caption">Pizzas: <b>@pedido.TotalPizza.ToString("C")</b></RadzenText> }
+                    @if(pedido.Delivery > 0) { <RadzenText TextStyle="TextStyle.Caption">Delivery: <b>@pedido.Delivery.ToString("C")</b></RadzenText> }
+                    @if(pedido.Media > 0) { <RadzenText TextStyle="TextStyle.Caption">Recargo Media: <b>@pedido.Media.ToString("C")</b></RadzenText> }
+                    @if(pedido.Agregado > 0) { 
+                        <RadzenText TextStyle="TextStyle.Caption" Title="@pedido.DetalleAgregado">
+                            Agregados (@pedido.DetalleAgregado): <b>@pedido.Agregado.ToString("C")</b>
+                        </RadzenText> 
+                    }
+                    @if(pedido.Descuento > 0) { 
+                        <RadzenText TextStyle="TextStyle.Caption" class="rz-color-danger" Title="@pedido.DetalleDescuento">
+                            Descuento (@pedido.DetalleDescuento): <b>-@pedido.Descuento.ToString("C")</b>
+                        </RadzenText> 
+                    }
                 
-                <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" AlignItems="AlignItems.End" class="rz-mt-2">
-                    <RadzenText TextStyle="TextStyle.Overline">Total Pedido</RadzenText>
-                    <RadzenText TextStyle="TextStyle.H6" class="rz-color-primary"><b>@pedido.Total.ToString("C")</b></RadzenText>
-                </RadzenStack>
+                    <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" AlignItems="AlignItems.End" class="rz-mt-2">
+                        <RadzenText TextStyle="TextStyle.Overline">Total Pedido</RadzenText>
+                        <RadzenText TextStyle="TextStyle.H6" class="rz-color-primary"><b>@pedido.Total.ToString("C")</b></RadzenText>
+                    </RadzenStack>
+                }
+                else{
+                    <RadzenText TextStyle="TextStyle.H6" class="rz-color-danger"><b>Pedido Cancelado</b></RadzenText>
+                }
+                 
             </RadzenStack>
 
         </RadzenCard>
@@ -168,10 +175,11 @@ else
         if (venta != null)
         {
             pedidos = venta.Pedido;
-            cantidadPizza = pedidos.Sum(x => x.DetallePedido.Sum(y => y.Cantidad));
-
-            // Agrupar por nombre de pizza y sumar cantidades
-            totalesPorVariedad = pedidos
+            var pedidosActivos = pedidos.Where(p => p.Activo); 
+            // Calculamos la cantidad total usando solo los pedidos filtrados
+            cantidadPizza = pedidosActivos.Sum(x => x.DetallePedido.Sum(y => y.Cantidad));
+            // Agrupamos por nombre de pizza y sumamos cantidades usando solo los pedidos filtrados
+            totalesPorVariedad = pedidosActivos
                 .SelectMany(p => p.DetallePedido)
                 .GroupBy(d => d.Pizza.Nombre)
                 .ToDictionary(g => g.Key, g => g.Sum(d => d.Cantidad));

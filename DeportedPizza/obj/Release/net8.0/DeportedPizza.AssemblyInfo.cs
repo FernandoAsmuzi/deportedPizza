@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DeportedPizza")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e8a5d9746c719c30054b3708823f11ff4f5e6137")]
 [assembly: System.Reflection.AssemblyProductAttribute("DeportedPizza")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DeportedPizza")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -135,4 +135,4 @@ C:\Users\Fernando Asmuzi\source\repos\DeportedPizza\DeportedPizza\bin\Debug\net8
 C:\Users\Fernando Asmuzi\source\repos\DeportedPizza\DeportedPizza\obj\Debug\net8.0\DeportedPizza.MvcApplicationPartsAssemblyInfo.cs
 C:\Users\Fernando Asmuzi\source\repos\DeportedPizza\DeportedPizza\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 C:\Users\Fernando Asmuzi\source\repos\DeportedPizza\DeportedPizza\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.UI.dll
-C:\Users\Fernando Asmuzi\source\repos\DeportedPizza\DeportedPizza\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\Fernando Asmuzi\source\repos\DeportedPizza\DeportedPizza\obj\Debug\net8.0\DeportedPizza.sourcelink.json

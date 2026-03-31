@@ -31,8 +31,8 @@
                                 <RadzenText TextStyle="TextStyle.Body2" TextAlign="TextAlign.Center" Class="rz-text-secondary">@pizza.Descripcion</RadzenText>
                             </RadzenStack>
                             <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
-                                <RadzenBadge BadgeStyle="BadgeStyle.Success" Text="@pizza.Precio_entera.ToString("C")" />
-                                <RadzenBadge BadgeStyle="BadgeStyle.Info" Text="@pizza.Precio_media.ToString("C")" />
+                                <RadzenBadge BadgeStyle="BadgeStyle.Success" Text="@pizza.PrecioEntera.ToString("C")" />
+                                <RadzenBadge BadgeStyle="BadgeStyle.Info" Text="@pizza.PrecioMedia.ToString("C")" />
                             </RadzenStack>
                             <AuthorizeView Roles="Admin">
                                 <Authorized>
@@ -69,8 +69,8 @@
                                         <RadzenText TextStyle="TextStyle.Body2" TextAlign="TextAlign.Center" Class="rz-text-secondary">@pizza.Descripcion</RadzenText>
                                     </RadzenStack>
                                     <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
-                                        <RadzenBadge BadgeStyle="BadgeStyle.Success" Text="@pizza.Precio_entera.ToString("C")" />
-                                        <RadzenBadge BadgeStyle="BadgeStyle.Info" Text="@pizza.Precio_media.ToString("C")" />
+                                        <RadzenBadge BadgeStyle="BadgeStyle.Success" Text="@pizza.PrecioEntera.ToString("C")" />
+                                        <RadzenBadge BadgeStyle="BadgeStyle.Info" Text="@pizza.PrecioMedia.ToString("C")" />
                                     </RadzenStack>
                                     <RadzenStack Orientation="Orientation.Horizontal" Gap="1rem" Class="rz-mt-auto">
                                         <RadzenButton Icon="edit" ButtonStyle="ButtonStyle.Light" Variant="Variant.Flat" Click="@(() => Editar(pizza.Id))" />
